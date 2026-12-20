@@ -15,7 +15,7 @@ public class Student {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     private String name;
     private int age;
@@ -27,7 +27,7 @@ public class Student {
     }
 
     // All-argument constructor
-    public Student(int id, String name, int age, String email, LocalDate dob) {
+    public Student(Integer id, String name, int age, String email, LocalDate dob) {
         this.id = id;
         this.name = name;
         this.age = age;
@@ -36,11 +36,11 @@ public class Student {
     }
 
     // Getters and Setters
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

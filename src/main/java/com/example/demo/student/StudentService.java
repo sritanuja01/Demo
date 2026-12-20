@@ -3,6 +3,7 @@ package com.example.demo.student;
 
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class StudentService {
@@ -18,7 +19,14 @@ public class StudentService {
     }
 
     public Student addNewStudents(Student student) {
-        System.out.println(student.getName());
+
+        Optional<Student> studentByEmail =
+                studentRepository.findstudentbyemail(student.getEmail());
+
+        if (studentByEmail.isPresent()) {
+            throw new IllegalStateException("Email taken");
+        }
+
         return studentRepository.save(student);
     }
 }
