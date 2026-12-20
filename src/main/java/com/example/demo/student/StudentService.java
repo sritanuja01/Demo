@@ -1,20 +1,24 @@
+
 package com.example.demo.student;
 
 import org.springframework.stereotype.Service;
-import org.springframework.beans.factory.annotation.Autowired;
-import java.time.LocalDate;
 import java.util.List;
 
 @Service
-public class StudentService{
-    
+public class StudentService {
+
     private final StudentRepository studentRepository;
-    
-    @Autowired
-    public StudentService(StudentRepository studentRepository){
-        this.studentRepository=studentRepository;
+
+    public StudentService(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
     }
-     public List<Student> getStudents(){
+
+    public List<Student> getStudents() {
         return studentRepository.findAll();
-     }
+    }
+
+    public Student addNewStudents(Student student) {
+        System.out.println(student.getName());
+        return studentRepository.save(student);
+    }
 }
